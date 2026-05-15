@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <title>Парсер-евалюатор формул функцій алгебри логіки</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+
+    <input type="text" id="formula">
+    <img src="assets/Copy.png" alt="Copy" title="Копіювати в буфер обміну" id="buttonCopyFormula">
+
+    <div id="buttons">
+      <button class="btn normal" value="("  title="Ліва дужка">(</button>
+      <button class="btn normal" value=")"  title="Права дужка">)</button>
+      <button class="btn normal" value="0"  title="0">0</button>
+      <button class="btn normal" value="1"  title="1">1</button>
+      <button class="btn normal" value="!"  title="Заперечення">!</button>
+      <button class="btn normal" value="∧"  title="Кон'юнкція">∧</button>
+      <button class="btn normal" value="∨"  title="Диз'юнкція">∨</button>
+      <button class="btn normal" value="|"  title="Штрих Шеффера">|</button>
+      <button class="btn normal" value="↓"  title="Стрілка Пірса">↓</button>
+      <button class="btn normal" value="⊕"  title="Додавання за модулем 2">⊕</button>
+      <button class="btn normal" value="⟶"  title="Імплікація">⟶</button>
+      <button class="btn normal" value="~"  title="Еквіваленція">∼</button>
+      <button class="btn special" id="buttonBackspace" title="Видалити">
+        <img src="assets/Backspace.png" alt="Backspace">
+      </button>
+      <button class="btn special" id="buttonClear" title="Очистка">
+        <img src="assets/Trash.png" alt="Clear">
+      </button>
+    </div>
+
+    <div id="variables">
+      <input type="hidden" value="1" id="kbz">
+      <button class="btn special" id="buttonAddNewVariable" title="Додати нову змінну">
+        <img src="assets/Add.png" alt="Add">
+      </button>
+      <button class="btn special" id="buttonRemoveLastVariable" title="Видалити останню змінну">
+        <img src="assets/Del.png" alt="Del">
+      </button>
+      <button class="btn normal" value="X1" id="X1" title="X1">X1</button>
+    </div>
+
+    <div id="buttonCalc">
+      <button class="btn" id="buttonCalculate">Обчислити</button>
+    </div>
+
+    <div id="result"></div>
+
+    <!-- JS-модулі: спочатку залежності, потім точка входу -->
+    <script src="js/shunting-yard.js"></script>
+    <script src="js/evaluator.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
